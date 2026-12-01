@@ -13,43 +13,45 @@ const { title } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Portfolio de Martín - Backend Developer" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon2.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#090e19" />
+		<link rel="icon" type="image/png" href="/favicon2.png" />
 		<title>{title}</title>
 		
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 	</head>
-	<body class="bg-zinc-950 text-zinc-300 font-['Inter'] antialiased selection:bg-blue-600 selection:text-white">
+	<body class="antialiased selection:bg-blue-600 selection:text-white">
 		
 		<!-- NAVBAR STICKY -->
-		<nav class="sticky top-0 z-50 w-full backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800">
+		<nav class="site-nav" aria-label="Navegación principal">
 			<!-- Barra de progreso de lectura (scroll) -->
-			<div class="absolute bottom-0 left-0 w-full h-[2px] bg-transparent">
-				<div id="scroll-progress" class="h-full bg-blue-500 w-0 transition-all duration-75 ease-out shadow-[0_0_8px_rgba(59,130,246,0.6)]"></div>
+			<div class="nav-progress" aria-hidden="true">
+				<div id="scroll-progress"></div>
 			</div>
 
-			<div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-center relative">
+			<div class="site-shell nav-inner">
+				<a href="#inicio" class="nav-brand"><span aria-hidden="true">&gt;_</span>Martín</a>
 				
 				<!-- Links de Navegación (Desktop) -->
-				<div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-					<a href="#inicio" class="nav-link hover:text-zinc-100 transition-colors">Inicio</a>
-					<a href="#sobre-mi" class="nav-link hover:text-zinc-100 transition-colors">Sobre Mí</a>
-					<a href="#stack" class="nav-link hover:text-zinc-100 transition-colors">Stack Tecnológico</a>
-					<a href="#proyectos" class="nav-link hover:text-zinc-100 transition-colors">Proyectos</a>
-					<a href="#educacion" class="nav-link hover:text-zinc-100 transition-colors">Educación</a>
-					<a href="#contacto" class="nav-link hover:text-zinc-100 transition-colors">Contacto</a>
+				<div class="nav-desktop">
+					<a href="#inicio" class="nav-link">Inicio</a>
+					<a href="#sobre-mi" class="nav-link">Sobre Mí</a>
+					<a href="#stack" class="nav-link">Stack Tecnológico</a>
+					<a href="#proyectos" class="nav-link">Proyectos</a>
+					<a href="#educacion" class="nav-link">Educación</a>
+					<a href="#contacto" class="nav-link nav-contact">Contacto</a>
 				</div>
 
 				<!-- Botón Contacto y Menú Hamburguesa (Mobile) -->
-				<div class="flex items-center gap-4 md:hidden absolute right-6">
-					<a href="#contacto" class="text-xs font-medium bg-blue-600/10 text-blue-400 border border-blue-500/20 px-3 py-1.5 rounded hover:bg-blue-600/20 transition-colors">
+				<div class="nav-mobile-actions">
+					<a href="#contacto" class="nav-contact">
 						Contactar
 					</a>
-					<button id="mobile-menu-btn" class="text-zinc-400 hover:text-zinc-100 p-1">
-						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<button id="mobile-menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu">
+						<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
 						</svg>
 					</button>
@@ -57,20 +59,20 @@ const { title } = Astro.props;
 			</div>
 
 			<!-- Menú Desplegable (Mobile) -->
-			<div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 px-6 py-4 absolute w-full shadow-xl">
-				<div class="flex flex-col gap-4 text-sm font-medium text-zinc-400">
-					<a href="#inicio" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Inicio</a>
-					<a href="#sobre-mi" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Sobre Mí</a>
-					<a href="#stack" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Stack Tecnológico</a>
-					<a href="#proyectos" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Proyectos</a>
-					<a href="#educacion" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Educación</a>
-					<a href="#contacto" class="nav-link hover:text-zinc-100 transition-colors mobile-link block w-full">Contacto</a>
+			<div id="mobile-menu" class="mobile-menu" hidden>
+				<div class="site-shell">
+					<a href="#inicio" class="nav-link mobile-link">Inicio</a>
+					<a href="#sobre-mi" class="nav-link mobile-link">Sobre Mí</a>
+					<a href="#stack" class="nav-link mobile-link">Stack Tecnológico</a>
+					<a href="#proyectos" class="nav-link mobile-link">Proyectos</a>
+					<a href="#educacion" class="nav-link mobile-link">Educación</a>
+					<a href="#contacto" class="nav-link mobile-link">Contacto</a>
 				</div>
 			</div>
 		</nav>
 
 		<!-- Contenedor Principal de la Página -->
-		<main class="max-w-4xl mx-auto px-6 py-12 md:py-16">
+		<main class="site-shell">
 			<slot />
 		</main>
 
@@ -78,23 +80,27 @@ const { title } = Astro.props;
 		<script>
 			const btn = document.getElementById('mobile-menu-btn');
 			const menu = document.getElementById('mobile-menu');
-			const links = document.querySelectorAll('.mobile-link');
-
-			// Abrir/Cerrar menú al tocar la hamburguesa
 			if (btn && menu) {
-				btn.addEventListener('click', () => {
-					menu.classList.toggle('hidden');
-				});
-			}
+				const setMenuOpen = (open: boolean) => {
+					menu.hidden = !open;
+					btn.setAttribute('aria-expanded', String(open));
+				};
 
-			// Cerrar el menú automáticamente al hacer click en un link
-			links.forEach(link => {
-				link.addEventListener('click', () => {
-					if (menu) {
-						menu.classList.add('hidden');
+				btn.addEventListener('click', () => {
+					setMenuOpen(menu.hidden);
+				});
+
+				document.querySelectorAll('.mobile-link, .nav-mobile-actions a, .nav-brand').forEach(link => {
+					link.addEventListener('click', () => setMenuOpen(false));
+				});
+
+				document.addEventListener('keydown', event => {
+					if (event.key === 'Escape' && !menu.hidden) {
+						setMenuOpen(false);
+						btn.focus();
 					}
 				});
-			});
+			}
 
 			// Actualizar la barra de progreso de scroll
 			const progressBar = document.getElementById('scroll-progress');
@@ -112,17 +118,15 @@ const { title } = Astro.props;
 			const sections = document.querySelectorAll('section[id], footer[id]');
 
 			let isClickScrolling = false;
-			let clickTimeout;
+			let clickTimeout: ReturnType<typeof setTimeout>;
 
-			const setActive = (currentId) => {
+			const setActive = (currentId: string) => {
 				navLinks.forEach(link => {
 					const href = link.getAttribute('href');
 					if (href === `#${currentId}`) {
-						link.classList.add('text-blue-500', 'font-semibold');
-						link.classList.remove('text-zinc-400');
+						link.setAttribute('aria-current', 'location');
 					} else {
-						link.classList.remove('text-blue-500', 'font-semibold');
-						link.classList.add('text-zinc-400');
+						link.removeAttribute('aria-current');
 					}
 				});
 			};
@@ -170,9 +174,3 @@ const { title } = Astro.props;
 		</script>
 	</body>
 </html>
-
-<style is:global>
-	.font-mono {
-		font-family: 'JetBrains Mono', monospace;
-	}
-</style>

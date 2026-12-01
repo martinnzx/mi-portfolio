@@ -1,0 +1,202 @@
+<div class="mini-desk" data-mini-desk data-lit data-awake>
+	<div class="desk-scene">
+		<img
+			class="desk-image"
+			src="/escritorio-encendido.jpg"
+			alt="Escritorio en miniatura con una lámpara, una notebook y un mate"
+			width="1200"
+			height="800"
+			fetchpriority="high"
+		/>
+		<img
+			class="desk-image desk-image-unlit"
+			src="/escritorio-apagado.jpg"
+			alt=""
+			width="1200"
+			height="800"
+			decoding="async"
+		/>
+		<div class="desk-screen" id="desk-screen-message" role="status">Funciona en mi máquina.</div>
+		<span class="desk-hotspot lamp-hotspot" data-desk-action="lamp" aria-hidden="true"></span>
+		<span class="desk-hotspot notebook-hotspot" data-desk-action="notebook" aria-hidden="true"></span>
+	</div>
+	<div class="desk-controls" inert>
+		<button type="button" data-desk-action="lamp" aria-pressed="true">
+			<span class="lamp-status" aria-hidden="true"></span>
+			Lámpara
+		</button>
+		<button type="button" data-desk-action="notebook" aria-expanded="true" aria-controls="desk-screen-message">
+			<span class="desk-prompt" aria-hidden="true">&gt;_</span>
+			Notebook
+		</button>
+	</div>
+</div>
+
+<script>
+	const desk = document.querySelector<HTMLElement>('[data-mini-desk]');
+	const controls = desk?.querySelector<HTMLElement>('.desk-controls');
+	const lamp = controls?.querySelector('[data-desk-action="lamp"]');
+	const notebook = controls?.querySelector('[data-desk-action="notebook"]');
+	const screen = desk?.querySelector('.desk-screen');
+
+	if (desk && controls && lamp && notebook && screen) {
+		const screenMessage = screen.textContent;
+
+		desk.addEventListener('click', event => {
+			if (!(event.target instanceof Element)) return;
+
+			const action = event.target.closest<HTMLElement>('[data-desk-action]')?.dataset.deskAction;
+
+			if (action === 'lamp') {
+				const isLit = desk.toggleAttribute('data-lit');
+				lamp.setAttribute('aria-pressed', String(isLit));
+			}
+
+			if (action === 'notebook') {
+				const isAwake = desk.toggleAttribute('data-awake');
+				notebook.setAttribute('aria-expanded', String(isAwake));
+				screen.textContent = isAwake ? screenMessage : '';
+			}
+		});
+
+		controls.inert = false;
+		desk.setAttribute('data-interactive', '');
+	}
+</script>
+
+<style>
+	.mini-desk {
+		min-width: 0;
+		padding: .55rem;
+		border: 1px solid #3a5075;
+		border-radius: 1rem;
+		background: #0c1425;
+		box-shadow: 0 1.5rem 4rem #03081580;
+	}
+
+	.desk-scene {
+		position: relative;
+		overflow: hidden;
+		aspect-ratio: 3 / 2;
+		border: 1px solid var(--line);
+		border-radius: .55rem;
+		background: #080f20;
+	}
+
+	.desk-image {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.desk-image-unlit {
+		opacity: 0;
+	}
+
+	.mini-desk:not([data-lit]) .desk-image-unlit {
+		opacity: 1;
+	}
+
+	.desk-screen {
+		position: absolute;
+		inset: 29.5% 31.8% 40% 32.8%;
+		display: grid;
+		place-items: center;
+		padding: .2rem;
+		border-radius: .2rem;
+		color: #edf3ff;
+		font: 600 clamp(.72rem, 1.5vw, 1.05rem) / 1.25 var(--font-mono);
+		text-align: center;
+		text-wrap: balance;
+		pointer-events: none;
+	}
+
+	[data-awake] .desk-screen {
+		background: radial-gradient(ellipse, #243f78, #0a1942 85%);
+		box-shadow: inset 0 0 0 1px #7499e27a;
+	}
+
+	.desk-hotspot {
+		position: absolute;
+		display: none;
+		border: 1px solid transparent;
+		border-radius: .45rem;
+		cursor: pointer;
+	}
+
+	[data-interactive] .desk-hotspot {
+		display: block;
+	}
+
+	.lamp-hotspot {
+		inset: 8% 64.5% 69% 18%;
+	}
+
+	.notebook-hotspot {
+		inset: 29% 31% 38.5% 32%;
+	}
+
+	@media (hover: hover) {
+		.desk-hotspot:hover {
+			border-color: #9ebdff80;
+		}
+	}
+
+	.desk-controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: .5rem;
+		padding-top: .55rem;
+	}
+
+	.desk-controls[inert] {
+		visibility: hidden;
+	}
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: .55rem;
+		min-height: 2.75rem;
+		padding-inline: clamp(.55rem, 1.5vw, .85rem);
+		border: 1px solid var(--line);
+		border-radius: .5rem;
+		background: #101c31;
+		color: #d5e0f3;
+		font: 500 .875rem var(--font-mono);
+		cursor: pointer;
+	}
+
+	button:is(:hover, [aria-pressed="true"], [aria-expanded="true"]) {
+		border-color: #456294;
+		background: var(--surface-raised);
+		color: var(--ink);
+	}
+
+	.lamp-status {
+		width: .55rem;
+		aspect-ratio: 1;
+		border: 1px solid #8ba2cb;
+		border-radius: 50%;
+	}
+
+	[data-lit] .lamp-status {
+		border-color: #ffd29a;
+		background: #ffd29a;
+		box-shadow: 0 0 .5rem #ffa54f99;
+	}
+
+	.desk-prompt {
+		color: var(--accent);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.desk-image-unlit {
+			transition: opacity 200ms ease;
+		}
+	}
+</style>
